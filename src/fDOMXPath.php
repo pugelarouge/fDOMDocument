@@ -150,7 +150,7 @@ namespace TheSeer\fDOM {
          *
          * @return string
          */
-        public function quote($str) {
+        public static function quote(string $str): string {
             if (strpos($str, '"') === false) {
                 return '"'.$str.'"';
             }
