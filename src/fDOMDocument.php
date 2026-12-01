@@ -269,7 +269,7 @@ namespace TheSeer\fDOM {
          * @return string html content
          */
         #[\ReturnTypeWillChange]
-        public function saveHTML(\DOMNode $node = NULL) {
+        public function saveHTML(\DOMNode|null $node = NULL) {
             if (version_compare(PHP_VERSION, '5.3.6', '<') && $node !== NULL) {
                 throw new fDOMException('Passing a context node requires PHP 5.3.6+', fDOMException::SaveError);
             }
@@ -310,7 +310,7 @@ namespace TheSeer\fDOM {
          * @return string serialized XML
          */
         #[\ReturnTypeWillChange]
-        public function saveXML(\DOMNode $node = NULL, $options = NULL) {
+        public function saveXML(\DOMNode|null $node = NULL, $options = NULL) {
             try {
                 if ($options !== null) {
                     $tmp = parent::saveXML($node, $options);
@@ -373,7 +373,7 @@ namespace TheSeer\fDOM {
          *
          * @return \DOMNodeList
          */
-        public function query($q, \DOMNode $ctx = NULL, $registerNodeNS = TRUE) {
+        public function query($q, \DOMNode|null $ctx = NULL, $registerNodeNS = TRUE) {
             if (is_null($this->xp)) {
                 $this->getDOMXPath();
             }
@@ -389,7 +389,7 @@ namespace TheSeer\fDOM {
          *
          * @return fDOMNode
          */
-        public function queryOne($q, \DOMNode $ctx = NULL, $registerNodeNS = TRUE) {
+        public function queryOne($q, \DOMNode|null $ctx = NULL, $registerNodeNS = TRUE) {
             if (is_null($this->xp)) {
                 $this->getDOMXPath();
             }
@@ -421,7 +421,7 @@ namespace TheSeer\fDOM {
          *
          * @return \DOMNodeList
          */
-        public function select($selector, \DOMNode $ctx = NULL, $registerNodeNS = TRUE) {
+        public function select($selector, \DOMNode|null $ctx = NULL, $registerNodeNS = TRUE) {
             $translator = new Translator();
             $xpath = $translator->translate($selector);
             if ($ctx !== NULL) {
